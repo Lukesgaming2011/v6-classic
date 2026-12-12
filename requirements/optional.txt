@@ -1,0 +1,9 @@
+# Install only for the corresponding voice, video, or symbolic tools.
+opencv-python
+sounddevice
+openai-whisper
+kokoro
+soundfile
+sympy
+scipy
+PyAudioWPatch; sys_platform == "win32"

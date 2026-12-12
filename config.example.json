@@ -1,0 +1,21 @@
+{
+  "system": {
+    "model_filename": "gemma-4-12b-it-Q4_K_M.gguf",
+    "clip_filename": "mmproj-BF16.gguf",
+    "context_tokens": 12288
+  },
+  "weather": {
+    "city_name": "",
+    "api_key": ""
+  },
+  "paths": {
+    "music_dirs": [],
+    "default_download_dir": "",
+    "network_dir": "",
+    "nas_music_dir": ""
+  },
+  "agentic": {
+    "max_steps": 8,
+    "max_goal_steps": 30
+  }
+}

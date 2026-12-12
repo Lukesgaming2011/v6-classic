@@ -1,0 +1,9 @@
+# Install in .venv-training, separate from the working llama.cpp environment.
+# Gemma4Unified needs a recent Transformers release; preparation checks the class.
+transformers==5.22.1
+peft==0.21.2
+accelerate==1.12.0
+bitsandbytes==0.50.2
+safetensors==0.8.0
+huggingface-hub==1.33.0
+tokenizers==0.23.3

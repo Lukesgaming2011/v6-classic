@@ -1,0 +1,8 @@
+# Core runtime. llama-cpp-python must provide Gemma4ChatHandler and model support;
+# use a compatible build for your GPU. This is not a tested lockfile.
+numpy>=1.26,<3
+llama-cpp-python
+gguf
+psutil
+Pillow
+-r requirements/terminal.txt

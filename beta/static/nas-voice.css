@@ -1,0 +1,34 @@
+.nas-status { display: grid; gap: 12px; margin-bottom: 20px; }
+.nas-status p,.nas-service p { margin: 4px 0; color: var(--secondary); }
+.nas-status progress { width: 100%; accent-color: var(--accent); }
+.nas-alerts { color: var(--fg); padding-left: 20px; }
+.nas-alerts li { margin-bottom: 7px; }
+.nas-service { margin: 14px 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.nas-service h4 { margin: 0 0 8px; }
+.nas-service label { display: block; margin: 8px 0 4px; }
+.nas-service input:not([type=checkbox]),.nas-service select {
+  box-sizing: border-box; display: block; width: 100%; padding: 8px 10px; margin-bottom: 8px;
+  font: inherit; color: var(--fg); background: var(--field); border: 1px solid var(--line); border-radius: 7px;
+}
+.nas-service button { margin: 4px 0; }
+#voicePreviewForm fieldset { margin: 10px 0; border: 1px solid var(--line); border-radius: 7px; }
+#voicePreviewList { display: flex; flex-wrap: wrap; gap: 12px; }
+#voicePreviewList input { accent-color: var(--accent); }
+#nasAlertsButton[hidden] { display: none; }
+html #nasAlertsButton{flex:none;width:auto;max-width:none;padding:5px 10px;line-height:1.2;white-space:nowrap;border-radius:999px;font-size:11px}
+#chatTitle{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-weather{display:flex;align-items:center;gap:7px;padding:8px 12px 0;font-size:10px;color:var(--muted)}
+.sidebar-weather[hidden]{display:none}
+.sidebar-weather svg{flex:none;color:var(--accent)}
+.sidebar-weather strong{color:var(--fg);white-space:nowrap}
+.sidebar-weather span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nasNotificationDialog{width:min(540px,calc(100vw - 28px));padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--fg)}
+.nas-notification-body{padding:16px 22px 20px;max-height:55vh;overflow:auto}
+.nas-notification-body p{color:var(--secondary);margin-top:0}
+.nas-notification-body li{overflow-wrap:anywhere}
+.nas-notification-actions{display:flex;gap:8px;flex-wrap:wrap}
+.nas-service label[hidden]{display:none}
+#nasServicePicker{display:block;margin:6px 0 12px;padding:8px 11px;max-width:100%;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--fg)}
+.sidebar-glance{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 12px 0}
+.sidebar-glance .sidebar-weather{padding:0;min-width:0}
+.sidebar-clock{font-size:11px;font-variant-numeric:tabular-nums;color:var(--fg);white-space:nowrap}

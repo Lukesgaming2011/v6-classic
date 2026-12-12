@@ -1,0 +1,34 @@
+:root { --fg:#e5ede0; --secondary:#c1d0b8; --field:#17221b; --selected-bg:#344331; --panel:#202724; --user-bg:#2b352e; --code-bg:#131818; }
+html[data-theme=light] { color-scheme:light; color:#263126; background:#edf1eb; --canvas:#fafbf8; --sidebar:#edf1eb; --surface:#fff; --surface-hover:#e3ebdd; --line:#d6dfcf; --muted:#65725f; --accent:#557843; --fg:#263126; --secondary:#405738; --field:#f3f6ef; --selected-bg:#dce8d3; --panel:#fff; --user-bg:#e5eedf; --code-bg:#eff3eb; }
+html[data-theme=black] { color-scheme:dark; color:#e5ede0; background:#000; --canvas:#000; --sidebar:#000; --surface:#080a08; --surface-hover:#151a14; --line:#253023; --muted:#8fa184; --accent:#c3d7b4; --fg:#e5ede0; --secondary:#c1d0b8; --field:#070a07; --selected-bg:#192316; --panel:#050805; --user-bg:#10180e; --code-bg:#050705; }
+html[data-theme=dark] { color-scheme:dark; }
+html[data-theme] body { color:var(--fg); background:var(--sidebar); }
+html[data-theme] main { background:var(--canvas); border-color:var(--line); }
+html[data-theme] :is(dialog,.np-expanded) { background:var(--panel); color:var(--fg); border-color:var(--line); }
+html[data-theme] :is(.composer,.density-choice,.code-block,.attachment-chip,.media-card,.live-panel,.search-wrap input,.profile-avatar) { background:var(--field); border-color:var(--line); color:var(--fg); }
+html[data-theme] :is(input:not([type=range]),select,textarea,.memory-item textarea,#commandInput,.profile-row select,#npSource,#renameInput) { color:var(--fg); background-color:var(--field); border-color:var(--line); }
+html[data-theme] .composer textarea { background:transparent; }
+html[data-theme] :is(.assistant .message-bubble,.message-bubble :is(h2,h3,h4),h1,.brand,.breadcrumb>button:last-child,.profile strong,.suggestions strong,.setting-row strong,.np-heading strong,.context-heading strong) { color:var(--fg); }
+html[data-theme] :is(h1>span,.model-picker,.message-meta,.np-heading span,.setting-value,.context-heading,.download-folder-setting label,.memory-item label,.profile-row label,.code-heading button,.media-caption a) { color:var(--secondary); }
+html[data-theme] :is(.nav-action.secondary,.chat-select,.profile small,.icon-button,.welcome-copy,.welcome-kicker,.suggestions small,.sidebar-heading,.chat-group,.shortcut,.composer-footnote,.composer-footnote kbd,.local-note,.crumb-root,.beta-label,.message-meta time,.message-status,.message-actions button,.dialog-intro,.setting-row small,.settings-section,.settings-note,.dialog-footer,.context-setting p,.context-setting small,.download-folder-setting small,.context-scale,.model-actions span,.model-help,#npCompactTitle,#npLabel,.now-playing,.np-download span,.media-receipt,.command-hint,.empty-workspace,#memoryNotice) { color:var(--muted); }
+html[data-theme] :is(.topbar,.sidebar-bottom,.setting-row,.context-setting,.task-progress,.memory-item,.dialog-footer) { border-color:var(--line); }
+html[data-theme] :is(.nav-action:first-of-type,.suggestions button,.mode-pill,.connection,.subtle-button,.np-download button,.task-progress,.model-add,.live-button,.suggestion-icon,.suggestion-arrow) { border-color:var(--line); color:var(--secondary); }
+html[data-theme] :is(.nav-action:hover,.chat-item:hover,.profile:hover,.icon-button:hover,.chat-menu button:hover,.np-download button:hover:not(:disabled)) { background:var(--surface-hover); color:var(--fg); }
+html[data-theme] :is(.chat-item.selected,.density-choice button[aria-pressed=true],#commandResults button[aria-selected=true]) { background:var(--selected-bg); color:var(--fg); }
+html[data-theme] .chat-item.selected .chat-select { color:var(--fg); }
+html[data-theme] .chat-menu,html[data-theme] .chat-item.selected .chat-menu { background:var(--sidebar); }
+html[data-theme] .user .message-bubble { background:var(--user-bg); color:var(--fg); border-color:var(--line); }
+html[data-theme] :is(.message-bubble code,.code-heading,.code-block code) { color:var(--secondary); background:var(--code-bg); border-color:var(--line); }
+html[data-theme] .composer textarea::placeholder { color:var(--muted); }
+html[data-theme] #toast { background:var(--selected-bg); color:var(--fg); border-color:var(--line); }
+html[data-theme] .np-preview { background:var(--field); }
+html[data-theme] .drop-overlay { background:var(--panel); border-color:var(--accent); }
+html[data-theme] #contextVram.context-warning { color:var(--fg); font-weight:650; }
+html[data-theme=light] dialog::backdrop { background:#31402f55; }
+html[data-theme=light] .send-button,html[data-theme=light] #npToggle,html[data-theme=light] .primary-button { background:#526f40; color:#fff; }
+html[data-theme=light] #sendButton:disabled { background:#dce4d7; color:#819078; }
+html[data-theme=light] :is(.message.error .message-status,#npNotice) { color:#9a4f28; }
+html[data-theme=light] .task-content [data-kind=verification] { color:#426637; }
+html[data-theme=light] .task-content [data-kind=tool_failed] { color:#a34c3a; }
+html[data-theme=black] :is(.sidebar,.app,.settings-nav) { background:#000; }
+html[data-theme=black] .composer { background:#070a07; box-shadow:none; }

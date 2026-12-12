@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>V6 Classic</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/workspace.css?v=20261126-solid-backgrounds">
+  <link rel="stylesheet" href="/static/player.css?v=53">
+  <script src="/static/app.js?v=20261210-sidebar-width" defer></script>
+  <script src="/static/image-viewer.js?v=7" defer></script>
+  <link rel="stylesheet" href="/static/image-viewer.css?v=7">
+  <script src="/static/nas-voice.js?v=20261124-nas-dashboard" defer></script>
+  <link rel="stylesheet" href="/static/weather.css?v=3">
+  <link rel="stylesheet" href="/static/nas-voice.css?v=47">
+  <link rel="stylesheet" href="/static/workspace-tools.css?v=40">
+  <script src="/static/workspace-tools.js?v=20261205-glass-settings" defer></script>
+  <script src="/static/agent-tools.js?v=43" defer></script>
+  <script src="/static/assistant-settings.js?v=1" defer></script>
+  <link rel="stylesheet" href="/static/agent-tools.css?v=20261121-contrast">
+  <script src="/static/player.js?v=20261210-wide-sidebar-lyrics" defer></script>
+  <link rel="stylesheet" href="/static/settings.css?v=41">
+  <link rel="stylesheet" href="/static/themes.css?v=6">
+  <script src="/static/learning.js?v=20261115-transfer" defer></script>
+  <script src="/static/model-setup.js?v=20261111-sampling" defer></script>
+  <link rel="stylesheet" href="/static/personalize.css?v=20261210-sidebar-width">
+  <link rel="stylesheet" href="/static/bubbles.css?v=20261111-image-bubbles">
+  <script src="/static/personalize.js?v=20261121-weather-preferences" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">v<span>6</span></span><span>Workspace</span><button class="icon-button sidebar-close" id="closeSidebar" aria-label="Close sidebar" data-icon="panel"></button></div>
+      <button class="nav-action" id="newChat"><span data-icon="compose"></span>New chat<span class="shortcut">Ctrl N</span></button>
+      <button class="nav-action secondary" id="temporaryChat" title="Start a session-only chat"><span data-icon="temporary"></span>Temporary chat</button>
+      <button class="nav-action secondary" id="searchToggle"><span data-icon="search"></span>Search chats<span class="shortcut">Ctrl K</span></button>
+      <button class="nav-action secondary" id="imageGalleryButton" type="button"><span data-icon="image"></span>Images</button>
+      <button class="nav-action secondary" id="commandButton"><span data-icon="spark"></span>Commands<span class="shortcut">Ctrl ⇧ P</span></button>
+      <button class="nav-action secondary" id="learningLiveButton" hidden><span data-icon="spark"></span>Learning live<span id="learningBadge" class="learning-badge">Idle</span></button>
+      <div class="search-wrap" id="searchWrap" hidden><input id="chatSearch" aria-label="Search chats" placeholder="Search chats and files…" autocomplete="off"></div>
+      <div class="sidebar-heading">Your chats<button id="newProject" class="icon-button" type="button" aria-label="New project" title="New project"><span data-icon="folder"></span><span aria-hidden="true">+</span></button></div>
+      <nav id="chats" class="chat-list" aria-label="Saved conversations"></nav>
+      <details id="nowPlaying" class="now-playing"><summary><span class="np-indicator"></span><span id="npLabel">Nothing playing</span><span id="npCompactTitle"></span><span class="np-chevron">⌄</span><span id="npEncodingCompact" hidden><span id="npEncodingLabel"></span><progress id="npEncodingMini" max="100" aria-label="Overall transcoding progress"></progress></span></summary><div class="np-expanded"><span id="npLibrary" class="np-library" role="status" hidden aria-label="NAS library status"></span><section id="npEncoding" class="np-encoding" hidden aria-label="Transcoding"><div class="np-encoding-head"><span id="npEncodingPhase">Transcoding</span><button id="npEncodingStop" type="button">Stop</button></div><strong id="npEncodingFile"></strong><progress id="npEncodingProgress" max="100" aria-label="Transcoding progress"></progress><span id="npEncodingInfo" role="status"></span><span id="npEncodingError"></span></section><div class="np-content"><div class="np-playback"><div class="np-track"><figure id="npPreview" class="np-preview" hidden><img id="npArtwork" alt=""><figcaption id="npPreviewCaption" class="np-sr-only"></figcaption></figure><div class="np-heading"><strong id="npTitle">No active media session</strong><span id="npArtist"></span></div></div><div class="np-timeline"><input id="npSeek" type="range" min="0" max="0" value="0" step="1" aria-label="Media position"><progress id="npReadProgress" class="np-read-progress" max="1" value="0" aria-label="Playback progress reported by NAS" hidden></progress><div class="np-times"><span id="npPosition">0:00</span><span id="npDuration">0:00</span></div></div><div class="np-controls" id="npControls"><button id="npPrevious" aria-label="Previous track">⏮</button><button id="npToggle" aria-label="Play">▶</button><button id="npNext" aria-label="Next track">⏭</button></div></div><section id="npLyrics" class="np-lyrics" aria-label="Synced lyrics" hidden><strong>Lyrics</strong><div id="npLyricsLines" class="np-lyrics-lines" tabindex="0"></div></section></div><div class="np-footer"><div id="npSourceRow" class="np-source" hidden><label for="npSource">Source</label><select id="npSource" aria-label="Media source"><option value="">Automatic</option></select></div><div id="npDeviceActions" class="np-device-actions" role="group" aria-label="Playback devices" hidden><button id="npMirror" class="np-device-button np-mirror-button" type="button" hidden title="Mirror phone" aria-label="Mirror phone" aria-pressed="false"><svg class="np-mirror-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="16" height="12" rx="2"/><path d="M8 20h6m-3-4v4"/><rect class="np-phone-shape" x="15" y="9" width="6" height="12" rx="1.5"/><path class="np-stop-shape" d="M8 8h5v5H8z"/></svg><span id="npMirrorLabel" class="np-sr-only">Mirror phone</span></button><button id="npPlayOnPc" class="np-device-button np-pc-button" type="button" hidden title="Play on this PC · Pauses your USB-connected phone after playback starts" aria-label="Play on this PC"><svg class="np-pc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M8 22h8m-4-4v4"/><path class="np-transfer-arrow" d="M11 11 21 1m-7 0h7v7"/></svg><span id="npPlayOnPcLabel" class="np-sr-only">Play on this PC</span></button></div><div id="npDownloadRow" class="np-download" hidden><button id="npDownload" type="button" disabled aria-label="Download current video" title="Download video">↓</button></div><span id="npDownloadStatus" role="status"></span></div><p id="npNotice" role="status"></p></div></details>
+      <div class="sidebar-bottom"><div class="sidebar-glance"><time id="sidebarClock" class="sidebar-clock"></time><div id="sidebarWeather" class="sidebar-weather" hidden><svg id="sidebarWeatherIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><strong id="sidebarWeatherTemp"></strong><span id="sidebarWeatherCondition"></span></div></div><div class="local-note"><span class="status-dot"></span>On this computer<span data-icon="lock"></span></div><button class="profile" id="settingsButton" type="button" aria-label="Open settings"><span class="profile-avatar" aria-hidden="true"><span id="workspaceAvatarInitial">L</span><img id="workspaceAvatarImage" alt="" hidden></span><strong id="workspaceProfileName">Local workspace</strong><span class="profile-settings-icon" data-icon="settings" aria-hidden="true"></span></button></div>
+    </aside>
+    <div id="sidebarResize" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" aria-controls="sidebar" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" tabindex="0"></div>
+    <div class="sidebar-shade" id="sidebarShade" hidden></div>
+    <main>
+      <video id="customWallpaperVideo" class="custom-wallpaper-video" muted loop playsinline aria-hidden="true" hidden></video>
+      <div id="workspaceWeather" class="workspace-weather" aria-hidden="true" hidden><div class="weather-particles"></div></div>
+      <header class="topbar"><div class="breadcrumb"><button class="icon-button" id="toggleSidebar" aria-label="Toggle sidebar" aria-expanded="true" data-icon="panel"></button><span class="crumb-root">Workspace</span><span class="slash">/</span><button id="chatTitle" title="Rename chat">New chat</button><button id="nasAlertsButton" class="connection" type="button" aria-haspopup="dialog" aria-controls="nasNotificationDialog" hidden>NAS alerts</button></div><div class="header-actions"><button id="saveTemporaryChat" class="subtle-button save-temporary-button" type="button" hidden>Save chat</button><span class="beta-label"><span data-icon="lock"></span>On your device</span><button id="connection" class="connection"><span class="status-dot resting"></span><span id="connectionText">Connect V6</span></button></div></header>
+      <section class="conversation" id="conversation" aria-label="Conversation">
+        <div class="welcome" id="welcome"><div class="welcome-kicker"><span class="welcome-mark">v<span>6</span></span><span>A LITTLE SPACE FOR BIG IDEAS</span></div><h1>A space to think.<br><span>And make things happen.</span></h1><p class="welcome-copy">Bring an idea, a question, or a file.<br>Start wherever you are.</p><div class="suggestions"><button data-prompt="Help me build something. Let's work out the idea first."><span class="suggestion-icon" data-icon="code"></span><strong>Make something</strong><small>Turn a rough idea into a plan</small><span class="suggestion-arrow" data-icon="arrowRight"></span></button><button id="suggestAttach"><span class="suggestion-icon" data-icon="image"></span><strong>Explore a file</strong><small>Images, documents, video &amp; audio</small><span class="suggestion-arrow" data-icon="arrowRight"></span></button><button id="suggestLive"><span class="suggestion-icon" data-icon="wave"></span><strong>Talk it through</strong><small>Find the words, out loud</small><span class="suggestion-arrow" data-icon="arrowRight"></span></button><button data-prompt="Help me think through a problem. Ask me what I'm working on."><span class="suggestion-icon" data-icon="spark"></span><strong>Find a fresh angle</strong><small>Work through something together</small><span class="suggestion-arrow" data-icon="arrowRight"></span></button></div></div>
+        <div class="messages" id="messages" aria-live="polite" aria-relevant="additions"></div>
+      </section>
+      <div class="composer-region">
+        <button id="jumpLatest" class="jump-latest" hidden><span data-icon="arrowDown"></span>Back to latest</button>
+        <div class="temporary-notice" id="temporaryNotice" hidden><span data-icon="temporary"></span><span>Temporary chat · Not saved to history</span></div>
+        <div class="live-panel" id="livePanel" hidden><div class="live-orb"><span data-icon="wave"></span></div><div class="live-copy"><strong id="liveState">Listening</strong><small id="liveDetail">Go ahead. I'm listening.</small></div><div class="voice-levels" id="voiceLevels"><i></i><i></i><i></i><i></i><i></i></div><button id="endLive" class="end-live" title="End live conversation"><span data-icon="micOff"></span>End</button></div>
+        <div class="composer" id="composer"><div id="promptEditNotice" hidden><span>Editing prompt. Sending replaces this prompt and removes the messages after it.</span><button id="cancelPromptEdit" class="subtle-button" type="button">Cancel</button></div><div class="attachment-tray" id="attachmentTray" hidden></div><div id="imageModeIndicator" class="image-mode-indicator" hidden><button id="imageModeReference" type="button" hidden><img id="imageEditThumbnail" alt=""><span id="imageModeReferenceName"></span></button><span id="imageModeStatus" role="status">Create image · Beta</span><button id="exitImageMode" type="button" aria-label="Exit image mode">×</button></div><div id="composerTarget" class="composer-target" hidden><button type="button" class="subtle-button"></button></div><textarea id="prompt" rows="1" placeholder="What's on your mind?" aria-label="Message V6"></textarea><div class="composer-toolbar"><div class="composer-left"><div class="composer-add" id="composerAdd"><button class="icon-button attach-button" id="attachButton" title="Add images, video, audio, or files" aria-label="Add to chat" aria-expanded="false" aria-controls="composerAddMenu" data-icon="plus"></button><div id="composerAddMenu" class="composer-add-menu" hidden>
+<span class="composer-add-heading">Add to chat</span>
+<button type="button" data-add-kind="file"><span class="composer-add-icon" data-icon="file"></span>File</button>
+<button type="button" data-add-kind="folder"><span class="composer-add-icon" data-icon="folder"></span>Folder</button>
+<button type="button" data-add-kind="video"><span class="composer-add-icon" data-icon="video"></span>Video file</button>
+<button type="button" data-add-kind="audio"><span class="composer-add-icon" data-icon="wave"></span>Audio file</button>
+<button type="button" data-add-kind="image-beta"><span class="composer-add-icon" data-icon="spark"></span>Create image <small>Beta</small></button>
+</div></div><div class="composer-model-split" role="group" aria-label="Chat and image models"><details id="composerModelMenu" class="thinking-menu composer-model-menu" name="composer-model-picker"><summary title="Choose chat model" aria-label="Choose chat model"><span data-icon="chat" aria-hidden="true"></span><span id="modelName">Chat model</span><span data-icon="chevron"></span></summary><fieldset><legend>Recent models</legend><div id="recentModelChoices"></div><button id="allModelsButton" type="button" class="subtle-button">All models</button></fieldset></details>
+<details id="composerImageModelMenu" class="thinking-menu composer-model-menu" name="composer-model-picker">
+  <summary title="Choose image model" aria-label="Choose image model"><span data-icon="image" aria-hidden="true"></span><span id="composerImageModelName">Image models</span><span data-icon="chevron" aria-hidden="true"></span></summary>
+  <fieldset><legend>Image models</legend><div id="composerImageModelChoices"></div><button id="allImageModelsButton" type="button" class="subtle-button">AI image settings</button></fieldset>
+</details></div><details id="thinkingMode" class="thinking-menu">
+<summary><span id="thinkingChoice">Balanced</span><span data-icon="chevron" aria-hidden="true"></span></summary>
+<fieldset><legend>Thinking level</legend>
+<label><input type="radio" name="thinking-preset" value="instant" data-label="Instant"><span><strong>Instant</strong><small>Shorter replies and fewer tool rounds</small></span></label>
+<label><input type="radio" name="thinking-preset" value="balanced" data-label="Balanced" checked><span><strong>Balanced</strong><small>Everyday replies</small></span></label>
+<label><input type="radio" name="thinking-preset" value="extended" data-label="Extended thinking"><span><strong>Extended thinking</strong><small>More tool rounds and deeper checks</small></span></label>
+</fieldset></details><div id="imageSizeControls" class="image-size-controls" hidden>
+<details class="thinking-menu image-choice" name="image-options" id="imageResolutionMenu" data-image-setting="resolution">
+  <summary title="Image resolution" aria-label="Image resolution"><span data-icon="image" aria-hidden="true"></span><span class="image-choice-value">Size</span></summary>
+  <fieldset><legend>Image resolution</legend><strong aria-hidden="true">Resolution</strong><div id="imageResolutionOptions"></div></fieldset>
+</details>
+<details class="thinking-menu image-choice" name="image-options" id="imageAspectMenu" data-image-setting="aspect">
+  <summary title="Image aspect ratio" aria-label="Image aspect ratio"><span data-icon="aspect" aria-hidden="true"></span><span class="image-choice-value">Shape</span></summary>
+  <fieldset><legend>Image aspect ratio</legend><strong aria-hidden="true">Aspect ratio</strong><div id="imageAspectOptions"></div></fieldset>
+</details>
+<button id="composerPaintArea" type="button" class="subtle-button" hidden>Paint area</button>
+<button id="composerWholeImage" type="button" class="subtle-button" hidden>Use whole image</button>
+</div></div><div class="composer-right"><button class="icon-button" id="dictateButton" title="Dictate a message" aria-label="Dictate a message" data-icon="mic"></button><button class="live-button" id="liveButton"><span data-icon="wave"></span>Live</button><button class="send-button" id="sendButton" aria-label="Send message" title="Send message" data-icon="arrowUp" disabled></button></div></div></div>
+        <div class="composer-footnote"><span id="composerStatus" hidden><span class="tiny-dot"></span>Not saved to history</span><span id="composerHint">Enter to send · Tab or Shift Enter for a new line</span></div>
+        <p id="imageChatNotice" role="status" hidden></p>
+      </div>
+
+    </main>
+  </div>
+  <div class="drop-overlay" id="dropOverlay" hidden><div><span data-icon="upload"></span><h2>Bring it into the conversation.</h2><p>Images, video, audio, and text files · up to 128 MB each</p></div></div>
+  <input type="file" id="folderInput" webkitdirectory multiple hidden>
+  <input type="file" id="fileInput" multiple accept="image/*,video/*,audio/*,.txt,.md,.py,.json,.csv,.js,.ts,.html,.css" hidden>
+  
+<dialog id="imageGallery" aria-labelledby="imageGalleryTitle">
+  <div class="settings-top"><h2 id="imageGalleryTitle">Images</h2><button class="icon-button close-dialog" type="button" aria-label="Close image gallery" data-icon="close"></button></div>
+  <div class="image-gallery-search"><input id="imageGallerySearch" type="search" placeholder="Filter by chat title" aria-label="Filter images by chat title" disabled></div>
+  <p id="imageGalleryStatus" role="status"></p>
+  <div id="imageGalleryGrid" class="image-gallery-grid"></div>
+</dialog>
+<template id="imageGalleryCard"><article><button type="button" class="gallery-image" title="Open in Windows image viewer"><img alt="Open generated image in Windows" loading="lazy"></button><div class="image-gallery-actions"><button class="subtle-button gallery-chat" type="button"></button><a class="image-download icon-button" title="Download image" aria-label="Download image" download></a></div></article></template>
+<dialog id="nasNotificationDialog" aria-labelledby="nasNotificationTitle">
+    <header class="settings-top"><div><h2 id="nasNotificationTitle">NAS notifications</h2><p>Storage and service alerts</p></div><button class="icon-button close-dialog" aria-label="Close notifications" data-icon="close" autofocus></button></header>
+    <div class="nas-notification-body"><p id="nasNotificationState" role="status">Checking for alerts…</p><ul id="nasNotificationList" class="nas-alerts" hidden></ul>
+    <div class="nas-notification-actions"><button id="nasNotificationRefresh" type="button" class="subtle-button">Refresh</button><button id="nasNotificationSettings" type="button" class="subtle-button">NAS settings</button></div></div>
+  </dialog>
+  <dialog id="settingsDialog" aria-label="Settings"><div class="settings-top"><div><h2>Settings</h2><p>A little more your way.</p></div><button class="icon-button close-dialog" aria-label="Close settings" data-icon="close"></button></div><div class="settings-search"><label for="settingsSearch">Search settings</label><input id="settingsSearch" type="search" placeholder="Search settings"><div id="settingsSearchResults" hidden></div></div><div class="settings-body"><nav class="settings-nav" role="tablist" aria-label="Settings sections" aria-orientation="vertical"><button type="button" role="tab" id="settings-tab-appearance" data-settings-tab="appearance" aria-controls="settings-panel-appearance" aria-selected="true" tabindex="0">Appearance</button><button type="button" role="tab" id="settings-tab-models" data-settings-tab="models" aria-controls="settings-panel-models" aria-selected="false" tabindex="-1">Models</button><button type="button" role="tab" id="settings-tab-images" data-settings-tab="images" aria-controls="settings-panel-images" aria-selected="false" tabindex="-1">AI images</button><button type="button" role="tab" id="settings-tab-context" data-settings-tab="context" aria-controls="settings-panel-context" aria-selected="false" tabindex="-1">Conversation</button><button type="button" role="tab" id="settings-tab-downloads" data-settings-tab="downloads" aria-controls="settings-panel-downloads" aria-selected="false" tabindex="-1">Downloads</button><button type="button" role="tab" id="settings-tab-agent" data-settings-tab="agent" aria-controls="settings-panel-agent" aria-selected="false" tabindex="-1">Agent tools</button><button type="button" role="tab" id="settings-tab-learning" data-settings-tab="learning" aria-controls="settings-panel-learning" aria-selected="false" tabindex="-1">Learning</button><button type="button" role="tab" id="settings-tab-nas" data-settings-tab="nas" aria-controls="settings-panel-nas" aria-selected="false" tabindex="-1">NAS</button><button type="button" role="tab" id="settings-tab-voice" data-settings-tab="voice" aria-controls="settings-panel-voice" aria-selected="false" tabindex="-1">Voice & files</button></nav><div class="settings-panels"><section id="settings-panel-appearance" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-appearance" ><header class="settings-section-heading"><h3>Appearance</h3><p>Choose how V6 looks and which media controls it shows.</p></header><div class="appearance-card"><h4>Theme and accent</h4><div class="theme-choices" role="group" aria-label="Color theme"><button type="button" class="theme-choice" data-theme-option="light" aria-pressed="false"><span class="theme-preview theme-preview-light" aria-hidden="true"><i></i><b></b></span><strong>Light</strong><small>Bright & clear</small></button><button type="button" class="theme-choice" data-theme-option="dark" aria-pressed="false"><span class="theme-preview theme-preview-dark" aria-hidden="true"><i></i><b></b></span><strong>Dark</strong><small>Soft charcoal</small></button><button type="button" class="theme-choice" data-theme-option="black" aria-pressed="false"><span class="theme-preview theme-preview-black" aria-hidden="true"><i></i><b></b></span><strong>Black</strong><small>Deep black</small></button><button type="button" class="theme-choice" data-theme-option="custom" aria-pressed="false" aria-controls="customThemeControls" aria-expanded="false"><span class="theme-preview theme-preview-custom" aria-hidden="true"><i></i><b></b></span><strong>Custom</strong><small>Choose two colors</small></button></div>
+<div id="customThemeControls" class="custom-theme-controls" hidden>
+  <div class="custom-background-mode" id="customBackgroundMode" role="group" aria-label="Background style">
+    <button type="button" data-background-mode="gradient" aria-pressed="true"><i aria-hidden="true"></i>Gradient</button>
+    <button type="button" data-background-mode="solid" aria-pressed="false"><i aria-hidden="true"></i>Solid color</button>
+    <button type="button" data-background-mode="image" aria-pressed="false"><i aria-hidden="true"></i>Image</button>
+  </div>
+  <div class="custom-background-file" id="customBackgroundFile" hidden>
+    <button type="button" id="chooseBackgroundImage" class="subtle-button">Choose image or video</button>
+    <input type="file" id="backgroundImageFile" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm,.mp4,.webm" hidden>
+    <span id="backgroundImageStatus" role="status"></span>
+  </div>
+  <div class="custom-theme-colors">
+    <div class="custom-theme-color">
+      <label for="customBackgroundLightness">Background lightness</label><div><input type="range" id="customBackgroundLightness" min="0" max="100" step="0.1" value="89"><input type="color" id="customBackground" aria-label="Background color" value="#191c20"></div>
+      <details class="custom-spectrum"><summary>Color picker</summary><div class="spectrum-plane" tabindex="0" aria-label="Background saturation and brightness"><i></i></div><input class="spectrum-hue" type="range" min="0" max="359" aria-label="Background hue"></details>
+      <div class="custom-color-values"><label>Hex<input type="text" id="customBackgroundHex" aria-label="Background hex" maxlength="7" spellcheck="false"></label><label>RGB<input type="text" id="customBackgroundRgb" aria-label="Background RGB" maxlength="24" spellcheck="false"></label></div>
+      <div class="custom-color-actions"><button type="button" id="pickBackgroundFromScreen" class="subtle-button" aria-label="Pick background color from screen">Pick from screen</button><button type="button" class="color-neutral" data-color="#000000" aria-label="Set background to pure black" title="Pure black"></button><button type="button" class="color-neutral" data-color="#ffffff" aria-label="Set background to pure white" title="Pure white"></button></div>
+    </div>
+    <div class="custom-theme-color custom-accent-card">
+      <div class="custom-accent-heading"><strong>Accent color</strong><input type="color" id="customAccent" aria-label="Accent color" value="#92bcff"></div>
+      <div class="custom-accent-lightness"><label for="customAccentLightness">Lightness</label><input type="range" id="customAccentLightness" min="0" max="100" step="0.1" value="21" aria-label="Accent lightness"></div>
+      <details class="custom-spectrum"><summary>Color picker</summary><div class="spectrum-plane" tabindex="0" aria-label="Accent saturation and brightness"><i></i></div><input class="spectrum-hue" type="range" min="0" max="359" aria-label="Accent hue"></details>
+      <div class="custom-color-values"><label>Hex<input type="text" id="customAccentHex" aria-label="Accent hex" maxlength="7" spellcheck="false"></label><label>RGB<input type="text" id="customAccentRgb" aria-label="Accent RGB" maxlength="24" spellcheck="false"></label></div>
+      <div class="custom-color-actions"><button type="button" id="pickAccentFromScreen" class="subtle-button" aria-label="Pick accent color from screen">Pick from screen</button><button type="button" class="color-neutral" data-color="#000000" aria-label="Set accent to pure black" title="Pure black"></button><button type="button" class="color-neutral" data-color="#ffffff" aria-label="Set accent to pure white" title="Pure white"></button></div>
+    </div>
+  </div>
+</div><p id="themeNotice" class="settings-caption" role="status">Choose a look for your workspace.</p><div class="accent-choices" id="presetAccents" role="group" aria-label="Preset accent colors"><button class="accent-choice" type="button" data-accent-option="green" aria-label="Sage accent" aria-pressed="false"><i style="--swatch:#b5cc9f" aria-hidden="true"></i><span>Sage</span></button><button class="accent-choice" type="button" data-accent-option="blue" aria-label="Blue accent" aria-pressed="false"><i style="--swatch:#92bcff" aria-hidden="true"></i><span>Blue</span></button><button class="accent-choice" type="button" data-accent-option="violet" aria-label="Violet accent" aria-pressed="false"><i style="--swatch:#c2a8ff" aria-hidden="true"></i><span>Violet</span></button><button class="accent-choice" type="button" data-accent-option="rose" aria-label="Rose accent" aria-pressed="false"><i style="--swatch:#f1a5bd" aria-hidden="true"></i><span>Rose</span></button><button class="accent-choice" type="button" data-accent-option="amber" aria-label="Amber accent" aria-pressed="false"><i style="--swatch:#ebc37b" aria-hidden="true"></i><span>Amber</span></button><button class="accent-choice" type="button" data-accent-option="teal" aria-label="Teal accent" aria-pressed="false"><i style="--swatch:#84d5ca" aria-hidden="true"></i><span>Teal</span></button><button class="accent-choice" type="button" data-accent-option="silver" aria-label="Silver accent" aria-pressed="false"><i style="--swatch:#d0d4df" aria-hidden="true"></i><span>Silver</span></button></div><p id="accentNotice" class="settings-caption" role="status">Your accent works with Light, Dark, and Black.</p></div><div class="appearance-card"><h4>Chat bubbles</h4><div class="bubble-settings"><label for="bubbleStyle">Bubble style</label><select id="bubbleStyle"><option value="default">Default</option><option value="none">No bubble</option><option value="imessage">iMessage</option><option value="google">Google Messages</option><option value="heart-frog">Heart Frog</option><option value="frog-chick">Frog &amp; Chick</option><option value="dino">Dino</option><option value="doge">Doge</option></select><div class="bubble-preview user" aria-label="Outgoing message preview"><span class="message-bubble">Hey, how’s it going?</span></div><div class="bubble-preview assistant" aria-label="Assistant reply preview"><span class="message-bubble">Doing well! How can I help?</span></div><p id="bubbleNotice" class="settings-caption" role="status">Changes the look of your messages and assistant replies.</p></div></div><div class="appearance-card"><h4>Text and display</h4><div class="bubble-settings zoom-setting">
+<label for="uiZoom">Interface zoom</label> <output id="uiZoomValue" for="uiZoom">100%</output>
+<div class="zoom-controls"><button id="uiZoomOut" class="subtle-button" type="button" aria-label="Zoom out">−</button><input id="uiZoom" type="range" min="75" max="150" step="5" value="100"><button id="uiZoomIn" class="subtle-button" type="button" aria-label="Zoom in">+</button> <button id="uiZoomReset" class="subtle-button" type="button">Reset zoom</button></div>
+<p id="uiZoomStatus" class="settings-caption" role="status"></p>
+</div><div class="bubble-settings typography-settings"><label>Font<select id="uiFont"><option value="default">V6 default</option><option value="system">System UI</option><option value="sf-pro">Apple SF Pro (if available)</option><option value="segoe">Segoe UI</option><option value="arial">Arial</option><option value="verdana">Verdana</option><option value="georgia">Georgia</option><option value="mono">Monospace</option></select></label><label>Font style<select id="uiWeight"><option value="normal">Regular</option><option value="thin">Thin</option><option value="bold">Bold</option><option value="gothic">Gothic bold</option></select></label><label>Sidebar clock<select id="uiClockFormat"><option value="12h">12-hour</option><option value="24h">24-hour</option></select></label><p id="typographyStatus" class="settings-caption" role="status">SF Pro uses the system font when it isn’t available locally.</p>
+</div></div>
+<div class="appearance-card appearance-options">
+  <span class="settings-switch appearance-master"><input id="showSidebarMedia" type="checkbox" role="switch" aria-label="Show media player"><span aria-hidden="true"></span></span>
+  <details><summary>Media player</summary><fieldset id="mediaAppearanceOptions">
+  <label class="setting-row"><span><strong>Synced lyrics</strong><small>Show timestamped lyrics for supported tracks.</small></span><span class="settings-switch"><input id="showMediaLyrics" type="checkbox" role="switch" aria-label="Synced lyrics"><span aria-hidden="true"></span></span></label>
+  <label class="setting-row"><span><strong>YouTube downloads</strong><small>Show the download button and look up YouTube links.</small></span><span class="settings-switch"><input id="showYouTubeDownloads" type="checkbox" role="switch" aria-label="YouTube downloads"><span aria-hidden="true"></span></span></label>
+  </fieldset>
+  <div class="appearance-options appearance-submenu">
+  <span class="settings-switch appearance-master"><input id="showPhoneControls" type="checkbox" role="switch" aria-label="Show phone controls"><span aria-hidden="true"></span></span>
+  <details><summary>Phone controls</summary><fieldset id="phoneAppearanceOptions">
+  <label class="setting-row"><span><strong>Mirror phone</strong><small>Show the mirror button for a supported USB connection.</small></span><span class="settings-switch"><input id="showPhoneMirror" type="checkbox" role="switch" aria-label="Mirror phone"><span aria-hidden="true"></span></span></label>
+  <label class="setting-row"><span><strong>Play on this PC</strong><small>Show the option to continue phone playback on this computer.</small></span><span class="settings-switch"><input id="showPhoneHandoff" type="checkbox" role="switch" aria-label="Play on this PC"><span aria-hidden="true"></span></span></label>
+  </fieldset></details>
+  </div></details>
+</div>
+<div class="appearance-card appearance-options">
+  <span class="settings-switch appearance-master"><input id="showSidebarExtras" type="checkbox" role="switch" aria-label="Show sidebar extras"><span aria-hidden="true"></span></span>
+  <details><summary>Sidebar extras</summary><fieldset id="sidebarAppearanceOptions">
+  <label class="setting-row"><span><strong>Sidebar clock</strong></span><span class="settings-switch"><input id="showSidebarClock" type="checkbox" role="switch"><span aria-hidden="true"></span></span></label>
+  </fieldset></details>
+</div>
+<div class="appearance-card"><h4>Notifications</h4><button type="button" id="replyNotifications" class="subtle-button" aria-pressed="false">Enable reply notifications</button></div><div class="appearance-card workspace-profile-settings"><h4>Workspace profile</h4>
+<form id="workspaceProfileForm"><label for="workspaceName">Workspace name</label><div class="workspace-profile-actions"><input id="workspaceName" maxlength="48" placeholder="Local workspace"><button class="subtle-button" type="submit">Save name</button></div></form>
+<div class="workspace-profile-actions"><button id="chooseWorkspaceAvatar" class="subtle-button" type="button">Choose profile picture</button><input id="workspaceAvatarFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><button id="removeWorkspaceAvatar" class="subtle-button" type="button" hidden>Remove picture</button></div>
+<p id="workspaceProfileStatus" class="settings-caption" role="status"></p></div>
+<div class="settings-info"><strong>Private, on this computer</strong><p>Chats and attachments stay local. V6 tools are available automatically in saved chats.</p></div>
+<section class="appearance-card" aria-labelledby="appearanceWeatherHeading">
+  <h4 id="appearanceWeatherHeading">Weather</h4>
+  <p class="settings-caption">Weather uses the location configured in your NAS dashboard.</p>
+  <div class="settings-info"><strong id="weatherSettingsCondition" role="status">Checking local weather…</strong></div>
+  <label class="setting-row" for="showSidebarWeather"><span><strong>Sidebar weather</strong><small>Show the temperature and conditions in the sidebar.</small></span><span class="settings-switch"><input id="showSidebarWeather" type="checkbox" role="switch" aria-label="Sidebar weather"><span aria-hidden="true"></span></span></label>
+  <label class="setting-row" for="showWeatherEffects"><span><strong>Weather effects</strong><small>Show sunlight, rain, snow, and other local conditions behind the chat.</small></span><span class="settings-switch"><input id="showWeatherEffects" type="checkbox" role="switch" aria-label="Weather effects"><span aria-hidden="true"></span></span></label>
+</section>
+</section><section id="settings-panel-models" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-models" hidden><header class="settings-section-heading"><h3>Models</h3></header><div class="model-current"><div><span>Active model</span><strong id="selectedModelName">Choose a model</strong></div><button class="subtle-button" id="startEngine">Connect V6</button></div><div class="model-settings"><label for="modelSelect">Choose a model</label><div class="model-picker-row"><select id="modelSelect" aria-label="Local model"></select><button id="applyModel" class="subtle-button">Use model</button><button id="removeModel" class="subtle-button" type="button">Remove from list</button></div><p id="modelDetail" class="settings-caption" role="status"></p></div><div class="assistant-settings">
+<label for="assistantName">Assistant name</label>
+<input id="assistantName" type="text" maxlength="48" placeholder="V6">
+<details id="assistantPromptSettings">
+<summary>System prompt</summary>
+<label for="assistantSystemPrompt">Custom instructions for chat replies</label>
+<textarea id="assistantSystemPrompt" rows="6" maxlength="6000" placeholder="Leave blank to use the default instructions." disabled></textarea>
+<button id="assistantSavePrompt" class="subtle-button" type="button" disabled>Save system prompt</button>
+</details>
+<p id="assistantSettingsStatus" class="settings-caption" role="status"></p>
+</div><div class="settings-section-heading"><h3>Model setup</h3><p id="modelArchitecture"></p></div>
+<form id="modelRenameForm"><label for="modelDisplayName">Model display name</label><div class="model-path-row"><input id="modelDisplayName" maxlength="80" autocomplete="off"><button type="submit" class="subtle-button">Save name</button></div><small>Clear the field to restore the original name.</small></form>
+<details class="model-add"><summary>Add a local GGUF model</summary><form id="addModelForm"><label for="modelPath">GGUF file path</label><div class="model-path-row"><input id="modelPath" placeholder="C:\Models\model.gguf" aria-label="GGUF model path" required><button class="subtle-button" type="submit">Add</button></div></form></details>
+<details class="settings-advanced appearance-card model-sampling-card"><summary>Response controls</summary>
+<form id="modelSamplingForm">
+  <p class="settings-caption">These settings apply to the model selected above. Leave a field blank to use its default.</p>
+  <div class="model-setup-grid">
+    <label>Temperature<input name="temperature" type="number" min="0" max="2" step="0.01" placeholder="0.65"><small>Higher values make replies more varied.</small></label>
+    <label>Top P<input name="top_p" type="number" min="0.01" max="1" step="0.01" placeholder="Default"><small>Limit choices by their combined probability.</small></label>
+    <label>Top K<input name="top_k" type="number" min="0" max="1000" step="1" placeholder="Default"><small>Limit how many token choices the model considers.</small></label>
+    <label>Repetition penalty<input name="repeat_penalty" type="number" min="1" max="2" step="0.01" placeholder="Default"><small>Higher values discourage repeated wording.</small></label>
+  </div>
+  <div class="model-actions"><button class="subtle-button" type="submit">Save response controls</button><button class="subtle-button" id="resetModelSampling" type="button">Restore defaults</button></div>
+  <p id="modelSamplingStatus" class="settings-caption" role="status"></p>
+</form></details>
+<form id="modelSetupForm" class="model-setup">
+<div class="model-setup-grid">
+<div class="model-file-field"><label for="modelProjector">Projector file</label><div class="model-path-row"><input id="modelProjector" placeholder="Optional .gguf file" autocomplete="off"><button type="button" id="browseProjector" class="subtle-button" hidden aria-label="Browse for a projector file">Browse</button></div></div>
+<div class="model-file-field"><label for="modelDraft">MTP file</label><div class="model-path-row"><input id="modelDraft" placeholder="Optional .gguf file" autocomplete="off"><button type="button" id="browseDraft" class="subtle-button" hidden aria-label="Browse for an MTP file">Browse</button></div></div>
+<label for="modelReasoning">Model thinking<select id="modelReasoning"><option value="auto">Automatic</option><option value="off">Off</option><option value="on">On</option></select></label><p id="modelThinkingSupport" class="settings-caption"></p>
+</div>
+<div class="model-actions"><button class="subtle-button" id="saveModelSetup" type="submit">Save model setup</button></div>
+<p id="modelSetupNotice" class="settings-caption" role="status"></p>
+</form><details class="settings-advanced"><summary>Model profiles</summary><p class="settings-caption">Save model choices for different kinds of work.</p><div id="profileSettings"></div></details></section><section id="settings-panel-images" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-images" hidden>
+  <header class="settings-section-heading"><h3>AI images</h3><p>Set the defaults for creating and editing images.</p></header>
+  <form id="imageSettings" class="image-settings">
+  <section class="appearance-card image-settings-card" aria-label="Render defaults">
+    <h4>Render defaults</h4>
+    <div class="image-settings-grid">
+    <div class="image-model-setting"><span id="imageSettingsModelLabel">Image model</span><select name="model" hidden tabindex="-1" aria-hidden="true"><option value="black-forest-labs/FLUX.2-klein-4B">FLUX.2 Klein 4B</option><option value="black-forest-labs/FLUX.2-klein-9B">FLUX.2 Klein 9B</option></select>
+    <details id="imageSettingsModelPicker" class="image-model-picker"><summary aria-labelledby="imageSettingsModelLabel imageSettingsModelValue"><span id="imageSettingsModelValue"></span></summary><div id="imageSettingsModelChoices" class="image-model-choices"></div></details></div>
+    <label>Default resolution<select name="resolution"><option value="512">512 px</option><option value="1024" selected>1K (1024 px)</option><option value="2048">2K (2048 px)</option></select></label>
+    </div>
+    <div class="image-steps-setting">
+      <div class="image-steps-heading"><label for="imageSteps">Generation steps</label><output id="imageStepCount" for="imageSteps">4 steps</output></div>
+      <input id="imageSteps" name="steps" type="range" min="1" max="100" step="1" value="4" aria-describedby="imageStepsHint imageTimeEstimate">
+      <button id="imageStepsRecommended" class="subtle-button" type="button">Recommended</button>
+      <p id="imageStepsHint" class="settings-caption"></p>
+      <p id="imageTimeEstimate" class="settings-caption" role="status"></p>
+    </div>
+  </section>
+  <details class="appearance-card settings-advanced image-settings-card">
+    <summary>Image generation controls</summary>
+    <div class="image-settings-grid">
+      <label>Fixed seed<input name="seed" type="number" min="0" max="4294967295" step="1" placeholder="Random each time"></label>
+      <label data-custom-image-control>Guidance scale<input name="guidance" type="number" min="0" max="30" step="0.1" placeholder="Model default"></label>
+      <label data-custom-image-control>Edit strength<input name="strength" type="number" min="0.01" max="1" step="0.01" placeholder="Model default"></label>
+    </div>
+    <p class="settings-caption">A fixed seed repeats the starting noise. Guidance controls how strongly compatible models follow the prompt. Edit strength controls how much of the reference image changes.</p>
+  </details>
+  <details class="appearance-card settings-advanced image-settings-card">
+    <summary>Model setup</summary>
+    <label id="imageEncoderSetting">Klein 4B text encoder<select name="encoder"><option value="stock">Official encoder</option><option value="ponpoke-gguf">Ponpoke GGUF (Q4_K_M)</option><option value="ponpoke">Ponpoke encoder (safetensors)</option></select></label>
+    <div id="imageEncoderPathSetting" hidden><label>Local GGUF encoder path<input name="encoderPath" maxlength="1024" placeholder="Optional full .gguf path"></label><p class="settings-caption">Leave blank to use the Q4_K_M file in V6's models folder, or download it if needed. GGUF uses less disk space. V6 expands the weights when loading them for image generation.</p></div>
+    <p id="imageModelAccess" class="settings-caption" hidden></p>
+    <label id="qwenDownloadSetting" hidden><span>Allow Qwen to download missing supporting files (about 19 GB)</span><span class="settings-switch"><input type="checkbox" role="switch" name="allowQwenDownload"><span aria-hidden="true"></span></span></label>
+    <details class="settings-advanced"><summary>Add an image model</summary>
+      <label for="newImageModel">Hugging Face model ID, Diffusers folder, or Qwen Image 2.1 GGUF</label>
+      <div class="image-folder-row"><input id="newImageModel" maxlength="1024" placeholder="owner/model or local path"><button id="addImageModel" type="button" class="subtle-button">Add model</button></div>
+      <div class="memory-actions"><button id="browseImageGGUF" type="button" class="subtle-button" hidden>Browse GGUF</button><button id="browseImageModelFolder" type="button" class="subtle-button" hidden>Browse folder</button></div>
+      <p class="settings-caption">Use a supported Diffusers pipeline with safetensors weights. The first render may download the model. Editing requires a compatible image-to-image pipeline.</p>
+    </details>
+  </details>
+  <details class="appearance-card settings-advanced image-settings-card">
+    <summary>Performance and storage</summary>
+    <label>Local chat model during image generation
+      <select name="gpuMode"><option value="auto">Automatically share GPU for FLUX.2 Klein 4B</option><option value="unload">Unload chat model for image generation</option><option value="shared">Share GPU with Gemma 4 E2B</option></select>
+    </label>
+    <p class="settings-caption">Gemma 4 E2B handles text chat while an image renders. Unload the chat model to give the image model more GPU memory.</p>
+    <label for="imageOutputFolder">Output folder</label>
+    <div class="image-folder-row"><input id="imageOutputFolder" name="folder" placeholder="Use V6 storage"><button id="browseImageOutput" class="subtle-button" type="button" hidden>Browse</button></div>
+    <button id="resetImageOutput" class="subtle-button" type="button">Use V6 storage</button>
+    <p class="settings-caption">New images are saved to this folder. V6 keeps an original for each chat.</p>
+  </details>
+  <div class="image-settings-actions">
+    <button class="subtle-button" type="submit">Save image settings</button>
+    <p id="imageSettingsStatus" class="settings-caption" role="status"></p>
+  </div>
+  </form>
+</section><section id="settings-panel-context" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-context" hidden><header class="settings-section-heading"><h3>How much conversation fits</h3><p>Give V6 more room for earlier messages, or use less GPU memory.</p></header><section class="context-setting" aria-label="Conversation context"><div class="context-heading"><label for="contextSlider">Conversation context</label><strong id="contextTokens">Loading…</strong></div><input id="contextSlider" aria-label="Conversation context" type="range" min="0" max="0" value="0" step="1" list="contextTicks" disabled><datalist id="contextTicks"></datalist><div class="context-scale"><span>Remembers least</span><span>Remembers most</span></div><p id="contextRange"></p><div class="context-heading"><span id="contextVram">VRAM estimate unavailable</span><button id="contextRecommended" type="button" class="subtle-button" disabled>Recommended</button></div><small id="contextEstimate"></small><div class="memory-actions"><button id="contextSave" type="button" class="subtle-button" disabled>Save context</button></div><small id="contextNotice" role="status">Changes reload the selected model on your next message. This controls conversation length; personal memory is separate.</small><p class="settings-caption">Replies have no preset cap. The selected model can reply until it finishes or runs out of context.</p><div class="setting-row"><div><strong>Personal memory</strong><small>Review or edit what V6 remembers about you.</small></div><button id="conversationMemory" class="subtle-button" type="button">Open personal memory</button></div></section></section><section id="settings-panel-downloads" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-downloads" hidden><header class="settings-section-heading"><h3>Videos, saved your way</h3><p>Choose where new videos go and what V6 knows about them.</p></header><form id="downloadFolderForm" class="download-folder-setting"><label for="downloadFolder">Save videos to</label><input id="downloadFolder" aria-label="Video download folder" placeholder="Windows Downloads folder" autocomplete="off"><div class="memory-actions"><button id="saveDownloadFolder" type="submit" class="subtle-button">Save folder</button><button id="resetDownloadFolder" type="button" class="subtle-button">Use Downloads</button></div><small id="downloadFolderNotice" role="status">New downloads use this folder. Existing files stay where they are.</small></form><div class="setting-row awareness-row"><div><strong>Download awareness</strong><small>Let V6 use recent download titles, locations, and status in saved chats.</small></div><button id="downloadAwareness" type="button" class="switch" role="switch" aria-checked="true" aria-label="Download awareness"><span></span></button></div><p class="settings-caption">Temporary chats stay separate. Video contents are only available after you attach or inspect the file.</p><div class="downloads-heading"><h4 class="settings-subheading">Recent downloads</h4><button id="clearRecentDownloads" class="subtle-button" type="button" disabled>Clear recent downloads</button></div><div id="recentDownloads" class="recent-downloads"></div></section><section id="settings-panel-agent" class="settings-panel agent-settings" role="tabpanel" aria-labelledby="settings-tab-agent" hidden>
+<h3>Agent tools</h3><p>Choose what V6 can do from chat.</p>
+<fieldset id="agentAccess" class="agent-access" disabled>
+  <legend>Assistant access</legend>
+  <label><input type="radio" name="agentAccess" value="chat"><span><strong>Chat only</strong><small>Conversation without agent tools or web lookups.</small></span></label>
+  <label><input type="radio" name="agentAccess" value="limited"><span><strong>Limited access</strong><small>Calculator, weather and web research. Computer and device actions are disabled.</small></span></label>
+  <label><input type="radio" name="agentAccess" value="full"><span><strong>Full access</strong><small>V6 can use enabled tools, including file, command, and device tools.</small></span></label>
+  <p id="agentAccessStatus" class="settings-caption" role="status"></p>
+</fieldset>
+<p id="agentStatus" class="agent-status" role="status" aria-live="polite"></p>
+<div class="agent-section"><h4>Add a reusable tool</h4><p>Choose how you want to build. Tools can calculate, transform text, or validate data in a sandbox.</p><details class="agent-build-choice" open><summary>Describe what you need</summary>
+<label for="agentToolIdea">Describe a tool or app integration</label><p class="settings-caption">Local AI beta: builds and tests sandbox tools from examples. For apps that need credentials or host access, it drafts the integration for review.</p><input id="agentToolIdea" maxlength="1200" placeholder="Example: Convert a timestamp into seconds">
+<button id="agentDraftTool" class="settings-button" type="button" disabled>Build with local AI (Beta)</button><pre id="agentBuildResult" class="settings-info" hidden></pre></details>
+<details><summary>Write JavaScript and tests yourself</summary><div class="agent-editor">
+<label for="agentToolName">Tool name</label><input id="agentToolName" maxlength="64" placeholder="timestamp_to_seconds">
+<label for="agentToolDescription">What it does</label><input id="agentToolDescription" maxlength="600" placeholder="Converts minutes and seconds into seconds">
+<label for="agentToolCode">JavaScript</label><textarea id="agentToolCode" rows="4" maxlength="24000" spellcheck="false" placeholder="function execute(args) { return args.minutes * 60 + args.seconds; }"></textarea>
+<label for="agentToolTests">Tests (JSON, at least three distinct inputs)</label><textarea id="agentToolTests" rows="4" maxlength="24000" spellcheck="false" placeholder='[{"arguments":{"minutes":2,"seconds":5},"expected":125}, ...]'></textarea>
+<button id="agentSaveTool" class="settings-button" type="button" disabled>Test and save</button></div></details></div>
+<div class="agent-section"><h4>Saved reusable tools</h4><div id="agentReusable"></div></div>
+<div class="agent-section"><h4>Native tools</h4><p>These switches apply to chat tool calls. Your media buttons and Learning Live have their own controls.</p>
+<label for="agentFilter">Find a tool</label><input id="agentFilter" type="search" placeholder="Search tools"><div id="agentNative"></div>
+<details id="hubspaceSettings" class="nas-service"><summary>Hubspace lights</summary>
+<form id="hubspaceConnect"><p>Reconnect if V6 cannot discover your lights. Credentials are encrypted on this Windows account.</p>
+<label for="hubspaceUsername">Hubspace email</label><input id="hubspaceUsername" type="email" maxlength="320" autocomplete="username" required>
+<label for="hubspacePassword">Hubspace password</label><input id="hubspacePassword" type="password" maxlength="512" autocomplete="current-password" required>
+<button class="subtle-button" type="submit">Test and save sign-in</button><p id="hubspaceStatus" role="status"></p></form></details></div>
+</section><section id="settings-panel-learning" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-learning" hidden><header class="settings-section-heading"><h3>A little practice, while you’re away</h3><p>Practice arithmetic, reliable outputs, tool recovery, and checking results. Build on verified lessons and test revisions on fresh cases.</p></header><button id="learningWatchSettings" class="subtle-button" type="button">Watch learning live</button><p id="learningBenefitNotice" class="settings-caption" role="status"></p><div class="setting-row"><div><strong>Learn from saved chats</strong><small>Recall relevant preferences and corrections you shared. Temporary chats and AI claims are excluded. This updates recall, not model weights.</small></div><span class="settings-switch"><input id="chatLearningEnabled" type="checkbox" role="switch" aria-label="Learn from saved chats"><span aria-hidden="true"></span></span></div><p id="chatLearningNotice" class="settings-caption" role="status"></p><form id="learningForm"><div class="setting-row"><div><strong>Idle learning</strong><small>Uses the connected model while this computer is awake. Pauses for activity, chat, transcoding, and weight training.</small></div><span class="settings-switch"><input id="learningEnabled" type="checkbox" role="switch" aria-label="Idle learning"><span aria-hidden="true"></span></span></div><div class="setting-row"><div><strong>Practice on V6 code</strong><small>Use selected V6 source excerpts for read-only sandbox exercises.</small></div><span class="settings-switch"><input id="learningCodebase" type="checkbox" role="switch" aria-label="Practice on V6 code"><span aria-hidden="true"></span></span></div><div class="learning-options"><label>Practice model <select id="learningModel"><option value="">Use chat model</option></select></label><label><span>Include skill transfer practice</span><span class="settings-switch"><input id="learningSkillTransfer" type="checkbox" role="switch"><span aria-hidden="true"></span></span></label><label>Practice context (tokens) <input id="learningContext" type="number" min="4096" step="1" placeholder="Model default"></label><p class="settings-caption">Practice can load its own model while idle. The next chat uses your normal model and context.</p><label>Start after <select id="learningIdle" aria-label="Idle time before learning"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></label><label>Answer review <select id="learningRounds" aria-label="Recursive review rounds"><option value="1">One answer</option><option value="2">Answer → review → revise</option><option value="3">Two review rounds</option><option value="4">Three review rounds</option><option value="5">Four review rounds</option><option value="6">Five review rounds</option></select></label><p class="settings-caption">Continuous while idle · no fixed session, daily, time or request-count budget.</p></div><div class="memory-actions"><button class="subtle-button" type="submit">Save learning settings</button><button id="learningPause" class="subtle-button" type="button">Pause learning</button><button id="learningUndo" class="subtle-button" type="button" disabled>Undo latest lesson</button></div></form><p id="learningNotice" class="settings-caption" role="status">Loading learning status…</p><div class="settings-info"><strong>Evidence before learning</strong><p>A revised lesson must earn three paired wins across six fresh cases, with no regressions. When the current method is near the test ceiling, practice rotates to other skills. This does not change model weights or prove general intelligence. V6 may choose experiments, run JavaScript in an isolated sandbox, and save artifacts only in its learning workspace. Public internet search and page reading are available. Personal chats, host tools and personal files are excluded. Model context, sandbox memory and transport limits still apply.</p></div><h4 class="settings-subheading">Recent practice</h4><div id="learningReports" class="recent-downloads"></div></section><section id="settings-panel-nas" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-nas" hidden>
+<header class="settings-section-heading"><h3>NAS</h3><p>See storage, weather location, and health while V6 is open.</p></header>
+
+<div class="setting-row"><div><strong><label for="nasAlertsSwitch">NAS alerts</label></strong><small>Show storage and service notifications in V6.</small></div><button id="nasAlertsSwitch" class="switch" type="button" role="switch" aria-checked="true"><span></span></button></div>
+<div id="nasStatus" class="nas-status">Checking the dashboard…</div><ul id="nasAlerts" class="nas-alerts" hidden></ul>
+<h4>Add or edit a service</h4><label for="nasServicePicker">Find a service</label><select id="nasServicePicker"><option value="">Choose a service…</option><option value="dashboard">NAS dashboard</option><option value="sonarr">Sonarr · TV shows</option><option value="radarr">Radarr · Movies</option></select>
+<form id="nasConnection" class="nas-service" hidden>
+<label data-nas-field="dashboard">Dashboard URL<input name="dashboard" type="url" maxlength="512" placeholder="http://nas.local:3000"></label>
+<label data-nas-field="sonarr">Sonarr URL<input name="sonarr" type="url" maxlength="512" placeholder="http://nas.local:8989"></label>
+<label data-nas-field="radarr">Radarr URL<input name="radarr" type="url" maxlength="512" placeholder="http://nas.local:7878"></label>
+<label data-nas-field="dashboard">Media drive mount<input name="media_mount" maxlength="512" placeholder="/mnt/media"></label>
+<label data-nas-field="dashboard">Photo backup drive mount<input name="photo_mount" maxlength="512" placeholder="/mnt/photos"></label>
+<label data-nas-field="dashboard">Movie folders <small>Absolute paths separated by semicolons</small><input name="movie_folders" maxlength="512" placeholder="Z:\Movies; Z:\Other movies"></label><button class="subtle-button" type="submit" disabled>Save address and settings</button><p id="nasConnectionStatus" role="status">Dashboard stats require a compatible dashboard. Sonarr and Radarr can be used independently.</p></form>
+<div class="nas-service" data-nas-credential="sonarr" hidden><h4>Sonarr API access</h4><p id="sonarrNasState" role="status">Checking connection…</p>
+<form id="sonarrNasConnect"><label for="sonarrNasKey">Sonarr API key</label><input type="password" id="sonarrNasKey" maxlength="256" autocomplete="off" required><button class="subtle-button" type="submit">Connect</button></form>
+<button class="subtle-button" id="sonarrNasDisconnect" type="button">Disconnect API key</button><button class="subtle-button" id="sonarrNasDefaults" type="button" disabled>Choose library defaults</button>
+<form id="sonarrNasOptions" hidden><label>Root folder<select name="folder" required></select></label><label>Quality profile<select name="profile" required></select></label><button class="subtle-button" type="submit">Save defaults</button></form></div><div class="nas-service" data-nas-credential="radarr" hidden><h4>Radarr API access</h4><p id="radarrNasState" role="status">Checking connection…</p>
+<form id="radarrNasConnect"><label for="radarrNasKey">Radarr API key</label><input type="password" id="radarrNasKey" maxlength="256" autocomplete="off" required><button class="subtle-button" type="submit">Connect</button></form>
+<button class="subtle-button" id="radarrNasDisconnect" type="button">Disconnect API key</button><button class="subtle-button" id="radarrNasDefaults" type="button" disabled>Choose library defaults</button>
+<form id="radarrNasOptions" hidden><label>Root folder<select name="folder" required></select></label><label>Quality profile<select name="profile" required></select></label><button class="subtle-button" type="submit">Save defaults</button></form></div></section><section id="settings-panel-voice" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-voice" hidden><header class="settings-section-heading"><h3>Talk, listen, and share</h3><p>Manage spoken replies and see what you can attach.</p></header><div class="setting-row"><div><strong>Spoken replies</strong><small>Uses your selected local voice</small></div><button class="switch" id="speechSwitch" role="switch" aria-checked="false" aria-label="Spoken replies"><span></span></button></div><form id="voiceEngineForm" class="nas-service"><h4>Speech engine</h4><label>Provider<select id="voiceEngine" name="provider"><option value="kokoro">Kokoro</option><option value="windows">Windows Speech</option></select></label><label>Voice<select id="speechVoice" name="voice"></select></label><button class="subtle-button" type="submit" disabled>Save voice</button><p id="voiceEngineStatus" role="status"></p></form><form id="voicePreviewForm" class="nas-service">
+<h4>Kokoro voice preview export</h4><label for="voicePreviewSentence">One sentence for every voice</label>
+<input id="voicePreviewSentence" name="sentence" maxlength="200" required value="Hello, this is what I sound like in V6.">
+<fieldset><legend>Installed voices</legend><div id="voicePreviewList"></div></fieldset>
+<button id="voicePreviewExport" class="subtle-button" type="submit" disabled>Export voice samples</button><p id="voicePreviewStatus" role="status"></p>
+</form><div class="setting-row"><div><strong>Speech recognition</strong><small>Whisper small · English</small></div><span class="setting-value">On-device</span></div><div class="setting-row"><div><strong>Attachments</strong><small>Text/code, images, sampled video &amp; short audio</small></div><span class="setting-value">128 MB / file</span></div><p class="settings-note">Chats and attachments stay on this computer. Text files have no 40,000-character cap; the model’s context still limits what fits in one request. Video uses up to six frames, without its audio track. Live voice listens between replies.</p></section></div></div></dialog>
+  <dialog id="learningLiveDialog" aria-label="Learning live"><div class="learning-live-top"><div><span class="learning-eyebrow">V6 PRACTICE</span><h2>Learning, live</h2><p id="learningLiveStatus" role="status">Connecting to practice status…</p></div><button class="icon-button close-dialog" aria-label="Close learning live" data-icon="close"></button></div><div class="learning-live-body"><div class="learning-live-actions"><button id="learningStartNow" class="subtle-button" type="button">Start practice now</button><button id="learningStopNow" class="subtle-button" type="button" disabled>Stop practice</button><button id="learningRepeat" class="subtle-button" type="button" aria-pressed="false">Repeat practice</button><span id="learningLiveTimer"></span></div><p id="learningLiveNotice" class="settings-caption" role="status">Connect V6 first. Watching keeps a running session active; chats still take priority.</p><section class="learning-live-card" aria-label="Current practice"><div class="learning-live-stage"><strong id="learningLiveStage">Waiting to begin</strong><span id="learningLiveRound"></span></div><progress id="learningLiveProgress" value="0" max="21" aria-label="Practice session progress"></progress><p id="learningLiveProgressText">No session yet</p><p id="learningLiveProblem" hidden></p><span id="learningLiveReceiving"></span></section><div class="learning-live-scores"><div><small>Training checked</small><strong id="learningLiveTraining">—</strong></div><div><small>Baseline correct</small><strong id="learningLiveBaseline">—</strong></div><div><small>Candidate correct</small><strong id="learningLiveCandidate">—</strong></div></div><div class="learning-live-log-heading"><h3>Activity</h3><span>Observed results</span></div><ol id="learningLiveEvents" class="learning-live-events" aria-label="Live practice activity"></ol><p id="learningLiveLesson" hidden></p><p class="settings-caption">A candidate is saved only after it passes validation. This view shows practice activity and checked results; it does not show private internal reasoning.</p></div></dialog>
+  <dialog id="commandDialog"><div class="dialog-heading"><h2>What would you like to do?</h2><button class="icon-button close-dialog" aria-label="Close commands" data-icon="close"></button></div><input id="commandInput" aria-label="Search commands" placeholder="Search commands, chats, or profiles…" autocomplete="off" role="combobox" aria-controls="commandResults" aria-expanded="true"><div id="commandResults" role="listbox" aria-label="Commands"></div><p class="command-hint">↑ ↓ to choose · Enter to run · Esc to close</p></dialog>
+  <dialog id="memoryDialog"><div class="dialog-heading"><h2>Personal memory</h2><button class="icon-button close-dialog" aria-label="Close personal memory" data-icon="close"></button></div><p class="dialog-intro">Review what V6 keeps about you. Edit or remove an item, with Undo available. Chat history and learned coding experiences are separate.</p><div class="memory-toolbar"><input id="memorySearch" type="search" aria-label="Search personal memory" placeholder="Search memories…"><select id="memoryCategory" aria-label="Memory category"><option value="">All categories</option></select><button id="memoryRefresh" class="subtle-button">Refresh</button><button id="memoryUndo" class="subtle-button" disabled>Undo</button></div><p id="memoryNotice" role="status"></p><div id="memoryItems"></div><button id="memoryMore" class="subtle-button" hidden>Show more</button></dialog>
+  <dialog id="newProjectDialog" class="project-dialog" aria-labelledby="newProjectTitle"><form id="newProjectForm"><div class="dialog-heading"><h2 id="newProjectTitle">New project</h2><button type="button" class="icon-button close-dialog" aria-label="Close" data-icon="close"></button></div><label for="projectName">Project name</label><input id="projectName" maxlength="100" required autocomplete="off" autofocus><div class="form-actions"><button type="button" class="subtle-button close-dialog">Cancel</button><button type="submit" class="primary-button">Create project</button></div></form></dialog>
+  <dialog id="moveChatDialog" class="project-dialog" aria-labelledby="moveChatTitle"><form id="moveChatForm"><div class="dialog-heading"><h2 id="moveChatTitle">Move chat</h2><button type="button" class="icon-button close-dialog" aria-label="Close" data-icon="close"></button></div><label for="chatProject">Project</label><select id="chatProject" autofocus></select><div class="form-actions"><button type="button" class="subtle-button close-dialog">Cancel</button><button type="submit" class="primary-button">Move chat</button></div></form></dialog>
+  <dialog id="renameDialog"><form id="renameForm"><div class="dialog-heading"><h2>Name this chat</h2><button type="button" class="icon-button close-dialog" aria-label="Close" data-icon="close"></button></div><input id="renameInput" maxlength="100" required autocomplete="off" aria-label="Chat name"><div class="form-actions"><button type="button" class="subtle-button close-dialog">Cancel</button><button type="submit" class="primary-button">Save name</button></div></form></dialog>
+  <dialog id="deleteDialog"><div class="dialog-heading"><h2>Delete this chat?</h2></div><p class="dialog-intro">This deletes the chat and its generated images from disk, including tracked copies in your output folder.</p><div class="form-actions"><button class="subtle-button close-dialog">Keep chat</button><button class="danger-button" id="confirmDelete">Delete chat</button></div></dialog>
+  <dialog id="imageDialog" aria-label="Image preview">
+    <div class="image-viewer-actions">
+      <span id="imageViewerName"></span>
+      <button id="imageZoomOut" class="icon-button" title="Zoom out" aria-label="Zoom out">−</button>
+      <button id="imageZoomFit" class="subtle-button" title="Fit image to window">Fit</button>
+      <button id="imageZoomIn" class="icon-button" title="Zoom in" aria-label="Zoom in">+</button>
+      <button id="imageSelectArea" class="subtle-button" aria-pressed="false">Paint area</button>
+      <a id="expandedImageDownload" class="image-download icon-button" title="Download image" aria-label="Download image" download><span data-icon="arrowDown" aria-hidden="true"></span><span>Download</span></a>
+      <button class="icon-button close-dialog" aria-label="Close image" data-icon="close"></button>
+    </div>
+    <div id="imageBrushTools" hidden>
+      <label for="imageBrushSize">Brush size</label><input id="imageBrushSize" type="range" min="8" max="160" value="40"><output id="imageBrushSizeValue" for="imageBrushSize">40 px</output>
+      <label for="imageEdgeBlend">Edge blend</label><input id="imageEdgeBlend" type="range" min="0" max="100" value="55"><output id="imageEdgeBlendValue" for="imageEdgeBlend">55%</output>
+      <button id="imageBrushErase" class="subtle-button" aria-pressed="false">Erase</button>
+      <button id="imageBrushUndo" class="subtle-button" disabled>Undo</button>
+      <button id="imageBrushClear" class="subtle-button" disabled>Clear</button>
+    </div>
+    <div class="image-viewer-body">
+      <div id="imageViewport"><div id="imageStage"><img id="expandedImage" alt="Attachment preview"><canvas id="imageSelection" hidden aria-label="Painted edit area"></canvas><div id="imageBrushCursor" hidden></div></div></div>
+      <button id="olderImage" type="button" class="icon-button image-viewer-nav" aria-label="Older image" title="Older image (Left Arrow)" data-icon="arrowLeft" hidden></button>
+      <button id="newerImage" type="button" class="icon-button image-viewer-nav" aria-label="Newer image" title="Newer image (Right Arrow)" data-icon="arrowRight" hidden></button>
+    </div>
+    <form id="imageEditForm" hidden>
+      <label for="imageEditPrompt">What should change?</label>
+      <div class="image-edit-input-row">
+        <textarea id="imageEditPrompt" rows="2" maxlength="1600" required placeholder="Describe the change to the painted area…"></textarea>
+        <button id="imageUseArea" type="submit" class="primary-button" disabled>Edit selected area</button>
+      </div>
+    </form>
+    <p id="imageViewerHint">Scroll to zoom. Drag to move the image.</p>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="projectContextDialog" class="project-dialog" aria-labelledby="projectContextTitle">
+    <form id="projectContextForm">
+      <div class="dialog-heading"><h2 id="projectContextTitle">Shared context</h2><button type="button" class="icon-button close-dialog" aria-label="Close" data-icon="close"></button></div>
+      <label for="projectInstructions">Instructions for every chat in this project</label><textarea id="projectInstructions" rows="4" maxlength="3000"></textarea>
+      <label for="projectLinks">Pinned links, one per line</label><textarea id="projectLinks" rows="3" maxlength="8008"></textarea>
+      <label for="projectFilesInput">Pin text files · 6,000 characters total</label><input id="projectFilesInput" type="file" multiple accept="text/*,.md,.json,.csv">
+      <ul id="projectFiles"></ul><p id="projectContextStatus" role="status"></p>
+      <div class="form-actions"><button type="submit" class="primary-button">Save shared context</button></div>
+    </form>
+  </dialog>
+<dialog id="imageTargetDialog" class="project-dialog" aria-label="Choose reference image"><form id="imageTargetForm"><label for="imageTargetSelect">Reference image</label><select id="imageTargetSelect"></select><div class="form-actions"><button type="button" class="subtle-button close-dialog">Cancel</button><button type="submit" class="primary-button">Use image</button></div></form></dialog>
+</body>
+</html>
+

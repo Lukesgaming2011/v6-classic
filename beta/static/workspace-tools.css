@@ -1,0 +1,28 @@
+.task-progress { margin:12px 0 0 36px; font-size:11px; color:#95aa8a; border:1px solid #ffffff0a; border-radius:9px; padding:9px 12px; }
+.task-progress summary { cursor:pointer; }.task-content { padding-top:8px; }.task-content ol { margin:0; padding-left:18px; max-height:230px; overflow:auto; }.task-content li { padding:5px 0; line-height:1.6; }.task-content [data-kind=tool_failed] { color:#d4a99b; }.task-content [data-kind=verification] { color:#c5ddb4; }.task-content p { line-height:1.7; color:#a3ac99; font-size:10px; }.task-content button { padding:6px 9px; }
+#memoryDialog { width:800px; max-width:calc(100vw - 28px); }#commandDialog { width:650px; max-width:calc(100vw - 28px); }
+.memory-toolbar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }.memory-toolbar input { flex:1; min-width:120px; }.memory-toolbar input,.memory-toolbar select,#commandInput,.profile-row select,.memory-item textarea { color:#dce8d3; background:#162018; border:1px solid #ffffff18; padding:9px; border-radius:7px; font:inherit; font-size:12px; }
+#memoryNotice { color:#8fa582; font-size:11px; }#memoryItems { max-height:48vh; overflow-y:auto; padding-right:5px; scrollbar-width:thin; scrollbar-color:#41533a transparent; }.memory-item { padding:12px 0; border-bottom:1px solid #ffffff0c; }.memory-item summary { font-size:12px; line-height:1.7; color:#c4d5b9; cursor:pointer; }.memory-item label { display:block; margin:12px 0; font-size:10px; color:#9eb28f; }.memory-item textarea { display:block; width:100%; margin-top:7px; resize:vertical; line-height:1.7; }.memory-actions { display:flex; gap:10px; }.memory-actions button { padding:8px 12px; }.empty-workspace { font-size:12px; line-height:1.8; color:#84997b; padding:15px; }
+.profile-row { display:flex; gap:8px; align-items:flex-end; margin-bottom:14px; }.profile-row label { font-size:11px; color:#a9bd9c; min-width:0; flex:1; }.profile-row select { display:block; width:100%; margin-top:7px; font-size:10px; }.profile-row button { padding:9px; font-size:10px; }
+#commandInput { width:100%; margin:16px 0 9px; font-size:14px; }#commandResults { max-height:45vh; overflow:auto; scrollbar-width:thin; scrollbar-color:#41533a transparent; }#commandResults button { display:flex; justify-content:space-between; align-items:center; width:100%; padding:13px; text-align:left; border-radius:8px; gap:16px; font-size:12px; }#commandResults button[aria-selected=true] { background:#c3d7b414; color:#e0efd6; }#commandResults small { color:#7e9574; font-size:10px; flex-shrink:0; }.command-hint { font-size:10px; color:#79906f; margin:16px 0 0; }
+@media(max-width:780px) { .task-progress { margin-left:0; } .memory-toolbar button { font-size:10px; padding:6px; }.memory-toolbar select { max-width:160px; }#commandResults button { font-size:11px; padding:11px 8px; gap:7px; }#commandResults small { max-width:100px; overflow:hidden; text-overflow:ellipsis; } }
+.download-folder-setting { display:grid; gap:10px; margin:12px 0 24px; }
+.download-folder-setting label { color:#c4d0bc; font-size:12px; }
+.download-folder-setting input { width:100%; min-width:0; background:#17221b; color:#dce8d3; border:1px solid #ffffff1b; padding:10px; border-radius:7px; font-size:12px; }
+.download-folder-setting small { color:#8fa085; font-size:10px; line-height:1.7; overflow-wrap:anywhere; }
+.context-setting { padding:17px 0; border-bottom:1px solid #ffffff0c; display:grid; gap:12px; }
+.context-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:11px; color:#c5d4bb; flex-wrap:wrap; }
+.context-heading strong { font-size:12px; font-weight:500; color:#d9e8cf; }
+#contextSlider { width:100%; accent-color:#b9d2a3; cursor:pointer; }
+.context-scale { display:flex; justify-content:space-between; color:#8b9f81; font-size:10px; }
+.context-setting p,.context-setting small { margin:0; font-size:10px; line-height:1.7; color:#8fa085; }
+.context-setting button { font-size:10px; padding:7px 10px; }
+.context-warning { color:#e2bb80; }
+.reply-duration { color: var(--muted); font-variant-numeric: tabular-nums; }
+.task-progress.coding-progress { margin: 0 0 10px; }
+.coding-progress summary { color: var(--accent); }
+.task-content .live-code { max-height: 220px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 10px; background: var(--code-bg); }
+.task-content .live-code[hidden] { display: none; }
+details.code-block > summary { cursor: pointer; padding: 10px 14px; font-size: 12px; }
+.downloads-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 10px}
+.downloads-heading .settings-subheading{margin:0}
